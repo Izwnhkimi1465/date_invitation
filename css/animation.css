@@ -1,0 +1,403 @@
+/* ==========================
+        GLOBAL ANIMATION
+========================== */
+
+*{
+    transition:
+    background .4s ease,
+    color .4s ease,
+    transform .4s ease,
+    box-shadow .4s ease;
+}
+
+/* ==========================
+        FLOATING
+========================== */
+
+@keyframes floating{
+
+    0%{
+
+        transform:
+        translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+        translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+/* ==========================
+        FADE UP
+========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(70px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+/* ==========================
+        FADE LEFT
+========================== */
+
+@keyframes fadeLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateX(-80px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateX(0);
+
+    }
+
+}
+
+/* ==========================
+        FADE RIGHT
+========================== */
+
+@keyframes fadeRight{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateX(80px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateX(0);
+
+    }
+
+}
+
+/* ==========================
+        SCALE
+========================== */
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        scale(.7);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        scale(1);
+
+    }
+
+}
+
+/* ==========================
+        GLOW
+========================== */
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:
+        0 0 10px rgba(255,111,165,.3);
+
+    }
+
+    50%{
+
+        box-shadow:
+        0 0 40px rgba(255,111,165,.8);
+
+    }
+
+    100%{
+
+        box-shadow:
+        0 0 10px rgba(255,111,165,.3);
+
+    }
+
+}
+
+/* ==========================
+        BACKGROUND
+========================== */
+
+@keyframes gradientMove{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+/* ==========================
+        HEART PULSE
+========================== */
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    20%{
+
+        transform:scale(1.15);
+
+    }
+
+    40%{
+
+        transform:scale(.95);
+
+    }
+
+    60%{
+
+        transform:scale(1.12);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================
+        HERO
+========================== */
+
+.hero-content{
+
+    animation:
+    fadeUp 1.5s ease;
+
+}
+
+.hero-content h1{
+
+    animation:
+    floating 4s ease-in-out infinite;
+
+}
+
+.subtitle{
+
+    animation:
+    fadeLeft 1.5s ease;
+
+}
+
+.hero-content h3{
+
+    animation:
+    fadeRight 1.5s ease;
+
+}
+
+/* ==========================
+        BUTTON
+========================== */
+
+#startBtn{
+
+    animation:
+    glow 2.5s infinite;
+
+}
+
+#startBtn:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.05);
+
+}
+
+/* ==========================
+        TIMELINE
+========================== */
+
+.timeline-item{
+
+    animation:
+    fadeUp .9s ease;
+
+}
+
+.timeline-item:nth-child(even){
+
+    animation:
+    fadeLeft 1s ease;
+
+}
+
+.timeline-item:nth-child(odd){
+
+    animation:
+    fadeRight 1s ease;
+
+}
+
+/* ==========================
+        GALLERY
+========================== */
+
+.photo{
+
+    animation:
+    scaleIn .8s ease;
+
+}
+
+.photo:hover{
+
+    transform:
+    scale(1.08)
+    rotate(2deg);
+
+}
+
+/* ==========================
+        CARD
+========================== */
+
+.card{
+
+    animation:
+    floating 6s infinite;
+
+}
+
+.card:nth-child(2){
+
+    animation-delay:1s;
+
+}
+
+.card:nth-child(3){
+
+    animation-delay:2s;
+
+}
+
+.card:hover{
+
+    transform:
+    translateY(-15px)
+    scale(1.03);
+
+}
+
+/* ==========================
+        LETTER
+========================== */
+
+.letter-box{
+
+    animation:
+    fadeUp 1.5s ease;
+
+}
+
+/* ==========================
+        TIMER
+========================== */
+
+#timer{
+
+    animation:
+    heartbeat 2s infinite;
+
+}
+
+/* ==========================
+        ENDING
+========================== */
+
+#ending h1{
+
+    animation:
+    floating 4s infinite;
+
+}
+
+#ending p{
+
+    animation:
+    fadeUp 2s ease;
+
+}

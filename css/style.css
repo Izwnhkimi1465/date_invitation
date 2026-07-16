@@ -1,0 +1,885 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background: black;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#07111f;
+    color:white;
+    overflow-x:hidden;
+
+}
+body::before{
+
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 15% 20%, rgba(255,105,180,.18), transparent 25%),
+    radial-gradient(circle at 85% 25%, rgba(173,90,255,.18), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(255,170,200,.10), transparent 30%);
+
+    z-index:-2;
+
+}
+
+body::after{
+
+    content:"";
+    position:fixed;
+    inset:0;
+
+    backdrop-filter:blur(100px);
+
+    z-index:-1;
+
+}
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff6fa5;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#08111d;
+
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #07111f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px; /* Tambah padding supaya teks tak rapat sangat dengan tepi skrin phone */
+}
+
+.loader-heart{
+
+    font-size:60px;
+
+    animation:pulse 1s infinite;
+
+}
+
+#loader h2 {
+    margin-top: 20px;
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-align: center; 
+    font-size: 1.5rem;  
+}
+
+#loader.hide{
+    opacity:0;
+    visibility:hidden;
+    transition:1s ease;
+}
+
+#musicBtn{
+    position:fixed;
+    top:30px;
+    right:30px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    color:white;
+    backdrop-filter:blur(15px);
+    cursor:pointer;
+    transition:.35s;
+    z-index:1000;
+}
+
+#musicBtn:hover{
+
+    background:#ff6fa5;
+
+    transform:scale(1.1);
+
+    box-shadow:0 0 30px #ff6fa5;
+
+}
+
+#hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+
+    /* Background image for hero. Path is relative to this CSS file (css/). */
+    background-image: url('../images/hero-bg.jpg');
+    background-color: #07111f; /* fallback color while image loads or if missing */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+.hero-overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(to bottom,
+    rgba(0,0,0,.2),
+    rgba(0,0,0,.5));
+
+    z-index:1;
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.subtitle{
+
+    color:#ff8ebd;
+
+    letter-spacing:6px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content h1{
+
+    font-size:80px;
+
+    font-family:'Playfair Display',serif;
+
+}
+
+.hero-content h3{
+
+    margin-top:20px;
+
+    font-size:25px;
+
+    font-weight:300;
+
+    line-height:1.6;
+
+    color:#dbe4ff;
+
+}
+
+section{
+
+    padding:100px 10%;
+
+}
+
+section h2{
+
+    font-size:45px;
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+    font-family:'Playfair Display',serif;
+
+}
+
+/* =========================
+   MEMORY GALLERY
+========================= */
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    padding:50px;
+}
+
+.memory-card{
+    background:rgba(255,255,255,.08);
+    border-radius:25px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(20px);
+    transition:.5s ease;
+    cursor:pointer;
+}
+
+.photo{
+    aspect-ratio:16 / 9;
+    width:100%;
+    background-size:cover;
+    background-position:center;
+    transition:.5s ease;
+}
+
+.caption{
+    padding:20px;
+    text-align:center;
+    font-size:18px;
+    color:white;
+}
+
+.memory-card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 20px 40px rgba(255,111,165,.35);
+}
+
+.memory-card:hover .photo{
+    transform:scale(1.1);
+}
+
+.memory-card:active{
+    transform:scale(.95);
+}
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+
+}
+
+.card{
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 15px 40px rgba(255,111,165,.25);
+
+}
+
+.card h3{
+
+    margin-top:20px;
+
+}
+
+#timer{
+
+    text-align:center;
+
+    font-size:60px;
+
+    font-weight:700;
+
+    color:#ff8ebd;
+
+}
+
+.letter-box{
+
+    max-width:850px;
+
+    margin:auto;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    line-height:2;
+
+}
+
+.letter-box p{
+    margin-top:20px;
+    color:#dbe4ff;
+    text-align: justify;
+}
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    margin-top:50px;
+
+}
+
+.buttons button{
+
+    padding:18px 50px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.35s;
+
+}
+
+#yesBtn{
+
+    background:#ff6fa5;
+
+    color:white;
+
+}
+
+#yesBtn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 30px #ff6fa5;
+
+}
+
+#noBtn{
+
+    background:white;
+
+    color:#333;
+
+}
+
+#noBtn:hover{
+
+    transform:scale(.95);
+
+}
+
+#ending{
+
+    text-align:center;
+
+}
+
+#ending h1{
+
+    font-size:65px;
+
+    font-family:'Playfair Display',serif;
+
+}
+
+#ending p{
+
+    margin-top:25px;
+
+    color:#dbe4ff;
+
+}
+
+#hearts-container{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:1;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.25);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+#img1 {
+    background-image: url('../images/memory_1.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+#img2 {
+    background-image: url('../images/memory_2.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+#img3 {
+    background-image: url('../images/memory_3.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+#img4 {
+    background-image: url('../images/memory_4.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+#img5 {
+    background-image: url('../images/memory_5.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+#img6 {
+    background-image: url('../images/memory_6.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ==========================================
+   ITINERARY TABLE STYLING (MODERN & GLASS)
+========================================== */
+.itinerary-table-container {
+    max-width: 800px;
+    margin: 0 auto;
+    overflow-x: auto; /* Supaya tak pecah kalau buka kat phone */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.itinerary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+    text-align: left;
+}
+
+.itinerary-table th {
+    background: linear-gradient(135deg, rgba(255, 111, 165, 0.2), rgba(183, 148, 246, 0.2));
+    color: #ff8ebd;
+    padding: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.itinerary-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #dbe4ff;
+    vertical-align: middle;
+}
+
+/* Memastikan baris terakhir tiada garisan bawah */
+.itinerary-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efek highlight bila cursor lalu */
+.itinerary-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transition: background 0.3s ease;
+}
+
+.time-col {
+    color: #ff6fa5 !important;
+    font-weight: 600;
+    white-space: nowrap; 
+}
+
+.activity-col {
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+    padding: 50px;
+}
+
+
+.memory-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+
+.photo {
+    aspect-ratio: 16 / 9;
+    width:100%;
+    background-size:cover;
+    background-position:center;
+    transition:0.5s ease;
+}
+
+.caption {
+    padding: 20px;
+    text-align: justify;
+    color:white;
+    font-family:'Poppins';
+    font-size:18px;
+}
+
+.memory-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow:
+    0 20px 40px rgba(255,0,100,0.3);
+}
+
+.memory-card:active {
+    transform: scale(0.95);
+}
+
+.photo {
+    overflow:hidden;
+}
+
+.memory-card:hover .photo {
+    transform:scale(1.1);
+}
+
+.photo {
+    transition:0.5s ease;
+}
+
+.memory-note {
+    margin-top:40px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+    font-family:'Poppins', sans-serif;
+    color:#ffffff;
+    line-height:1.8;
+    font-size:18px;
+    opacity:0.9;
+}
+
+.memory-note p {
+    margin-bottom:20px;
+}
+
+.section-divider {
+    width:90%;
+    height:0.5px;
+    background:rgba(255,255,255,0.3);
+    margin:80px auto;
+}
+
+/* Dress Code */
+#dresscode{
+    padding:90px 10%;
+    text-align:center;
+}
+
+#dresscode h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.dress-subtitle{
+    color:#ccc;
+    margin-bottom:50px;
+}
+
+.dress-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.dress-card{
+    width:260px;
+    padding:35px;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.dress-card i{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.dress-card h3{
+    margin-bottom:10px;
+}
+
+.dress-card p{
+    font-size:18px;
+}
+
+.dress-card img{
+    width:140px;
+    margin-bottom:20px;
+}
+
+.him{
+    background:#111;
+    color:white;
+    border:2px solid #333;
+}
+
+.her{
+    background:white;
+    color:#111;
+    border:2px solid #ddd;
+}
+
+.heart-divider{
+    font-size:40px;
+    animation:heartbeat 1.5s infinite;
+}
+
+.dress-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(255,105,180,.3);
+}
+
+#mainContent {
+    display: none;
+}
+
+#startBtn {
+    display: inline-block;
+    margin-top: 60px;
+    padding: 16px 45px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #ff6fa5, #b794f6);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 111, 165, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 999; 
+    opacity: 0; 
+}
+
+#startBtn:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 111, 165, 0.6);
+}
+
+#startBtn:active {
+    transform: scale(0.95);
+}
+
+/* LOGIN POP-UP (MODAL) STYLING */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999; 
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 30px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.login-box h2 {
+    font-size: 24px; 
+    line-height: 1.4;
+    margin-bottom: 25px; 
+    font-family: 'Playfair Display', serif;
+    color: #ff8ebd;
+    text-align: center;
+}
+
+.login-box p {
+    font-size: 14px;
+    color: #dbe4ff;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Clue Box */
+.clue-box {
+    background: rgba(255, 111, 165, 0.1);
+    border: 1px dashed rgba(255, 111, 165, 0.4);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.clue-box .clue-title {
+    font-weight: 600;
+    color: #ff8ebd;
+    margin-bottom: 5px;
+    font-size: 14px;
+    text-align: left;
+    text-align: justify;
+}
+
+.clue-box .clue-text {
+    font-size: 12px;
+    color: #dbe4ff;
+    line-height: 1.6;
+    margin-bottom: 0;
+    text-align: left;
+    text-align: justify;
+}
+
+/* Inputs & Button */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #ff6fa5;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(255, 111, 165, 0.3);
+}
+
+#loginSubmitBtn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #ff6fa5, #b794f6);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+#loginSubmitBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 111, 165, 0.5);
+}
+
+/* Pastikan container input password adalah relative */
+.input-group.password-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Beri ruang di sebelah kanan dalam input supaya tulisan tak bertindih dengan ikon */
+.password-container input {
+    padding-right: 50px !important;
+}
+
+/* Posisikan ikon mata tepat di kanan tengah input */
+#togglePassword {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 16px;
+    z-index: 10;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* Efek apabila tetikus menyentuh ikon */
+#togglePassword:hover {
+    color: #ff6fa5;
+    transform: translateY(-50%) scale(1.1);
+}
+

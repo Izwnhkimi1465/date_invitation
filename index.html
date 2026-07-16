@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise ❤️</title>
+
+    <link rel="icon" href="images/icon.png">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-heart">
+            ❤️
+        </div>
+        <h2>Preparing Something Special...</h2>
+    </div>
+
+    <!-- Music -->
+    <audio id="bgMusic" loop>
+        <source src="music/oursong.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Button -->
+
+    <button id="musicBtn">
+        <i class="fa-solid fa-music"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>
+                hello Baobeii !!
+            </h1>
+
+            <h3>
+                I made something
+                <br>
+                specially for you !!
+            </h3>
+
+            <button id="startBtn">
+                Tekan Sini Sayang ❤️
+            </button>
+        </div>
+    </section>
+
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+        <div class="login-box animate-pop">
+    
+            <h2>Sila masukkan username dan password rahsia kita untuk masuk</h2>
+    
+            <!-- Clue Box -->
+            <div class="clue-box">
+                <p class="clue-title">Clue:</p>
+                <p class="clue-text">
+                    <strong>Username:</strong> gabungan nama panggilan saya & awak (semua huruf kecil)<br>
+                    <strong>Password:</strong> tarikh first kita declare (no sahaja)
+                </p>
+            </div>
+
+            <!-- Input Username (Atas) -->
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username" autocomplete="off">
+            </div>
+
+            <!-- Input Password + Ikon Mata (Bawah) -->
+            <div class="input-group password-container">
+                <input type="password" id="password" placeholder="Password" autocomplete="off">
+                <i class="fa-solid fa-eye" id="togglePassword"></i>
+            </div>
+
+            <button id="loginSubmitBtn">Log in</button>
+            <p id="errorMessage" style="color: #ff6fa5; margin-top: 15px; display: none; font-weight: 500;"></p>
+        </div>
+    </div>
+
+<div id="mainContent">
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2>
+            Memori kita !!
+        </h2>
+    <div class="gallery-grid">
+        <div class="memory-card">
+            <div class="photo" id="img1"></div>
+            <div class="caption">
+                ada orang tu nak malatang soo saya bawak laa orang tu pergi hilangkan craving dia, then tiba2 anak sulong call sebab ada problem HAHAHAHA
+            </div>
+        </div>
+        <div class="memory-card">
+            <div class="photo" id="img2"></div>
+            <div class="caption">
+                ni tak ingat bila HAHAHAHA tapi saya ingat time ni pergi thong bowl then buat trend dalam kereta ummi hehe
+            </div>
+        </div>
+        <div class="memory-card">
+            <div class="photo" id="img3"></div>
+            <div class="caption">
+                ni pulakk kita pergi dataran merdeka tema baju raya hehe, nampak macam melayu terakhir kan HAHAHAHA
+            </div>
+        </div>
+        <div class="memory-card">
+            <div class="photo" id="img4"></div>
+            <div class="caption">
+                otw pergi jalan2 tapi tak ingat nama tempat, saya ingat macam muzium but before tu kita pergi OU dulu and makan Inside Scoop
+            </div>
+        </div>
+        <div class="memory-card">
+            <div class="photo" id="img5"></div>
+            <div class="caption">
+                otw pergi train sebab plan kita hari tu pergi pasar seni naik train, after that kita pergi karoake and kalut nak balik HAHAHAA YTJT
+            </div>
+        </div>
+        <div class="memory-card">
+            <div class="photo" id="img6"></div>
+            <div class="caption">
+                yang ni tak berapa ingat sangat sebab lama sangat dah ni HAHAHA tapi saya rasa nak yang kita cop tangan dekat canvas tu, tak silap saya laa hehe
+            </div>
+        </div>
+    </div>
+        <div class="memory-note">
+        <p>
+            P/S: Semua gambar ni saya pilih sebab saya nak kita ingat balik memori kita yang manis2 tuu hehe,
+            hope you like it sayangg ❤️ nanti kalau rajin saya letak lagi all the latest gambar hoho
+        </p>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- tentatif -->
+    <section id="love">
+        <h2>Our Date Itinerary ✨</h2>
+        
+        <div class="itinerary-table-container">
+            <table class="itinerary-table">
+                <thead>
+                    <tr>
+                        <th>Masa</th>
+                        <th>Nota</th>
+                        <th>Aktiviti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-col">01:30 PM</td>
+                        <td class="activity-col">Pick up yayangg</td>
+                        <td>Ready untuk start our special dayy. Jangan lambat yee!</td>
+                    </tr>
+                    <tr>
+                        <td class="time-col">02:30 PM</td>
+                        <td class="activity-col">Gerak pergi ke Mall</td>
+                        <td>Kita buat aktiviti sikit (makan, shopping, photobooth & etc)</td>
+                    </tr>
+                    <tr>
+                        <td class="time-col">05:00 PM</td>
+                        <td class="activity-col">Gerak ke Taman Tasik Titiwangsa</td>
+                        <td>Kita spend time dekat sana sambil tengok permandangan tasik tuu</td>
+                    </tr>
+                    <tr>
+                        <td class="time-col">07:30 PM</td>
+                        <td class="activity-col">Gerak ke tempat makan (steak)</td>
+                        <td>After dah spend time dekat tasik, kita pergi makan malam dekat kedai steak okay cintaa??</td>
+                    </tr>
+                    <tr>
+                        <td class="time-col">09:00 PM</td>
+                        <td class="activity-col">Hantar ayangg balik</td>
+                        <td>Last but not least, kita hantar ayang balik rumahh walaupun taknakk hmm</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="dresscode">
+    <h2>Dress Code 🖤🤍</h2>
+    <p class="dress-subtitle">
+        Let's match our outfits for our special day ✨
+    </p>
+    <div class="dress-container">
+        <div class="dress-card him">
+            <img src="images/black_outfit.jpg" alt="">
+            <h3>Me 🖤</h3>
+            <p>All Black</p>
+        </div>
+        <div class="heart-divider">
+            ❤️
+        </div>
+        <div class="dress-card her">
+            <img src="images/white_outfit.jpg" alt="">
+            <h3>You 🤍</h3>
+            <p>All White</p>
+        </div>
+        <div class="memory-note">
+        <p>
+            P/S: Gambar ni just contoh jee, kalau nak pakai baju lain pun takpeee hehe, janji sama dengan dress code okay sayangg?
+        </p>
+    </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="countdown">
+        <h2>
+            Until Our Next Date
+        </h2>
+
+        <div id="timer">
+            00 : 00 : 00 : 00
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="invitation">
+        <h2>
+            Will You Go On A Date With Me?
+        </h2>
+        <div class="buttons">
+            <button id="yesBtn">
+                YES ❤️
+            </button>
+            <button id="noBtn">
+                NO 🤍
+            </button>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="letter">
+        <div class="letter-box">
+            <h2>
+                Dear Sayang ❤️
+            </h2>
+            <p>
+                Metacehhh still ada dengan sayaa sampai sekarangg, belanjaa sayaa walaupun saya boleh bayar sendiri, belanjaa saya pergi jalan2 walaupun saya boleh pergi sendiri, 
+                belanjaa saya pergi makan dessert walaupun saya boleh pergi sendiri, semua laaa hehe. Saya bersyukur gila sebab ada orang macam awak dalam hidup saya, yang sentiasa 
+                ada untuk saya, yang sentiasa support saya, yang sentiasa dengar masalah saya and macam2 lagi laaa. Sayaa saja buat website ni tuk kitaa, so nanti boleh laa kita
+                letak apa2 dalam ni kann hehehe. saya bosan actually so saya dapat idea untuk buat ni instead of saya buat invitation card hehe. saya harap awak happy gilaa dengan sayaa.
+            </p>
+            <p>
+                P/S: Saya ada belikan hadiah untuk awak, special punyaa hee. nanti keluar saya buat surprise untuk awak okay sayangg? hehehe
+            </p>
+            <p>
+                I LOVE YOU INFINTIYY SAYANGGG ❤️
+            </p>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="ending">
+        <h1>
+            Bubyeeee Sweetheartt ❤️
+        </h1>
+        <p>
+            Tak sabar nak keluar and tengok reaction awakk heeeee 
+        </p>
+    </section>
+</div>
+
+    <!-- JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+    <!-- Confetti Effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+
+    <script src="js/hearts.js"></script>
+
+    <script src="js/countdown.js"></script>
+
+    <script src="js/music.js"></script>
+
+</body>
+</html>
